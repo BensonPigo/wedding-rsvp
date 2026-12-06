@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>嘉容＆穎昀 婚禮出席意願調查</title>
+<meta name="description" content="2027.06.06（日）嘉容＆穎昀 婚禮・事前出席意願調查">
+<meta property="og:title" content="嘉容＆穎昀 Save the Date">
+<meta property="og:description" content="2027.06.06（日）午宴｜請於 2027/3/28 前填寫出席意願">
+<meta property="og:image" content="assets/cover.jpg">
+<meta name="theme-color" content="#EDE8E0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&family=Noto+Serif+TC:wght@400;600&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#EDE8E0;
+    --paper-2:#E5DED3;
+    --ink:#3A2C23;
+    --ink-soft:#6E5F54;
+    --walnut:#5B3A26;
+    --brass:#A6833F;
+    --line:#CFC3B4;
+    --error:#9B3B2E;
+    --serif:"Noto Serif TC","Songti TC",serif;
+    --sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+    --latin:"Cormorant Garamond",Georgia,serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.8;
+    background-color:var(--paper);
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .28 0 0 0 0 .2 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    -webkit-font-smoothing:antialiased;
+  }
+  main{max-width:480px;margin:0 auto;padding:0 28px 40px;overflow:hidden}
+  section{padding:56px 0 8px}
+  .center{text-align:center}
+  .script{font-family:var(--latin);font-style:italic;font-weight:500;color:var(--walnut);letter-spacing:.04em}
+  h1,h2,h3{font-family:var(--serif);font-weight:600;margin:0}
+  p{margin:0}
+
+  /* ---------- 封面 ---------- */
+  .cover{padding-top:64px;text-align:center}
+  .cover .script{font-size:30px;line-height:1.2}
+  .cover h1{font-size:20px;letter-spacing:.35em;margin:10px 0 0 .35em;color:var(--ink)}
+  .arch{
+    position:relative;width:calc(100% - 14px);margin:36px auto 0;
+    box-shadow:0 0 0 6px var(--paper),0 0 0 7px var(--brass);
+  }
+  .arch img{width:100%;height:auto;display:block;filter:saturate(.9)}
+  .names{font-family:var(--serif);font-size:24px;letter-spacing:.18em;margin-top:40px}
+  .names .amp{font-family:var(--latin);font-style:italic;color:var(--brass);font-size:30px;margin:0 .35em;letter-spacing:0}
+  .date-big{font-family:var(--latin);font-size:24px;letter-spacing:.2em;color:var(--walnut);margin-top:8px}
+  .date-big small{font-family:var(--serif);font-size:14px;letter-spacing:.1em;margin-left:.3em}
+  .scroll-hint{margin-top:36px;font-size:12px;color:var(--ink-soft);letter-spacing:.2em}
+  .scroll-hint span{display:block;margin:6px auto 0;width:1px;height:28px;background:var(--brass);animation:drip 2s ease-in-out infinite;transform-origin:top}
+  @keyframes drip{0%{transform:scaleY(0);opacity:1}70%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
+
+  /* ---------- 邀請文字 ---------- */
+  .letter{text-align:center;font-family:var(--serif);font-size:15px;line-height:2.1}
+  .letter .to{margin-bottom:14px}
+  .notice{
+    margin:28px auto 0;padding:14px 18px;border:1px solid var(--line);border-radius:2px;
+    font-family:var(--sans);font-size:13px;line-height:1.9;color:var(--ink-soft);text-align:center;
+    background:rgba(255,255,255,.25)
+  }
+  .notice b{color:var(--walnut);font-weight:500}
+
+  /* ---------- 資訊列 ---------- */
+  .divider{display:flex;align-items:center;gap:12px;justify-content:center;color:var(--brass);margin-bottom:28px}
+  .divider::before,.divider::after{content:"";height:1px;width:56px;background:var(--brass);opacity:.6}
+  .divider i{width:6px;height:6px;transform:rotate(45deg);border:1px solid var(--brass);display:block}
+  .info-row{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;padding:18px 0 10px;border-bottom:1px solid var(--line)}
+  .info-row .label{font-family:var(--latin);font-style:italic;font-size:19px;color:var(--walnut);flex:none}
+  .info-row .value{text-align:right;font-family:var(--serif);font-size:14px;line-height:1.75}
+  .info-row .value .sub{color:var(--ink-soft);font-size:12.5px}
+  .process{display:flex;gap:6px;align-items:center;justify-content:flex-end;flex-wrap:wrap}
+  .process .dots{color:var(--brass);letter-spacing:.1em}
+  .btns{display:flex;gap:10px;margin-top:24px}
+  .btn-line{
+    flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    padding:11px 10px;border:1px solid var(--walnut);color:var(--walnut);text-decoration:none;
+    font-size:13.5px;letter-spacing:.08em;border-radius:2px;background:transparent;font-family:var(--sans);cursor:pointer
+  }
+  .btn-line:active{background:rgba(91,58,38,.08)}
+  .btn-line svg{width:15px;height:15px}
+
+  /* ---------- 表單 ---------- */
+  .rsvp-head{text-align:center}
+  .rsvp-head .script{font-size:30px;line-height:1.2}
+  .rsvp-head h2{font-size:18px;letter-spacing:.25em;margin:6px 0 0 .25em}
+  .rsvp-head .deadline{margin-top:12px;font-size:13px;color:var(--ink-soft)}
+  .rsvp-head .deadline b{color:var(--walnut);font-weight:500}
+  form{margin-top:28px}
+  .group-title{font-family:var(--serif);font-size:15px;color:var(--walnut);letter-spacing:.12em;margin:34px 0 4px;display:flex;align-items:center;gap:10px}
+  .group-title::after{content:"";flex:1;height:1px;background:var(--line)}
+  .group-note{font-size:12.5px;color:var(--ink-soft);margin-bottom:6px}
+  .field{margin-top:18px}
+  .field > label,.field > .legend{display:block;font-size:14px;margin-bottom:6px;color:var(--ink)}
+  .req{color:var(--brass);margin-left:2px}
+  .hint{font-size:12px;color:var(--ink-soft);margin:-2px 0 6px;line-height:1.6}
+  input[type=text],input[type=tel],input[type=email],select,textarea{
+    width:100%;font:inherit;font-size:16px;color:var(--ink);background:rgba(255,255,255,.55);
+    border:1px solid var(--line);border-radius:2px;padding:10px 12px;outline:none;transition:border-color .2s,background .2s;
+    -webkit-appearance:none;appearance:none
+  }
+  select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%235B3A26' stroke-width='1.3'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:34px}
+  textarea{min-height:88px;resize:vertical;line-height:1.7}
+  input:focus,select:focus,textarea:focus{border-color:var(--walnut);background:rgba(255,255,255,.8)}
+  .choices{display:flex;flex-wrap:wrap;gap:8px}
+  .choices.stack{flex-direction:column}
+  .choice{position:relative}
+  .choice input{position:absolute;opacity:0;pointer-events:none}
+  .choice span{
+    display:inline-block;padding:8px 14px;border:1px solid var(--line);border-radius:2px;font-size:14px;cursor:pointer;
+    background:rgba(255,255,255,.4);transition:all .18s;user-select:none;line-height:1.5
+  }
+  .choices.stack .choice span{display:block}
+  .choice input:checked + span{border-color:var(--walnut);background:var(--walnut);color:#F6F1EA}
+  .choice input:focus-visible + span{outline:2px solid var(--brass);outline-offset:2px}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .err{display:none;color:var(--error);font-size:12.5px;margin-top:4px}
+  .field.invalid .err{display:block}
+  .field.invalid input,.field.invalid select,.field.invalid textarea,.field.invalid .choice span{border-color:var(--error)}
+  .collapsible{overflow:hidden;transition:max-height .45s ease,opacity .35s ease;max-height:2400px;opacity:1}
+  .collapsible.hide{max-height:0;opacity:0}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  .submit{
+    width:100%;margin-top:32px;padding:14px;border:none;border-radius:2px;background:var(--walnut);color:#F6F1EA;
+    font-family:var(--serif);font-size:16px;letter-spacing:.3em;cursor:pointer;transition:opacity .2s
+  }
+  .submit:disabled{opacity:.6;cursor:wait}
+  .banner{margin-top:20px;padding:12px 14px;border-left:3px solid var(--brass);background:rgba(166,131,63,.1);font-size:13px;line-height:1.8}
+  .form-msg{margin-top:14px;text-align:center;font-size:13.5px;color:var(--error);min-height:1em}
+  .done,.closed{text-align:center;padding:36px 8px 8px;font-family:var(--serif)}
+  .done .script,.closed .script{font-size:30px}
+  .done p,.closed p{margin-top:12px;line-height:2}
+  .done .again{margin-top:22px;background:none;border:none;color:var(--ink-soft);text-decoration:underline;font-size:13px;cursor:pointer;font-family:var(--sans)}
+
+  /* ---------- 結尾 ---------- */
+  .ending{text-align:center;padding-top:64px}
+  .ending .script{font-size:34px}
+  .ending p{font-family:var(--serif);margin-top:12px;line-height:2.1}
+  .ending .sign{margin-top:18px;font-size:13px;color:var(--ink-soft);letter-spacing:.1em}
+
+  /* ---------- 音樂按鈕 ---------- */
+  .music{
+    position:fixed;top:14px;right:14px;z-index:10;width:42px;height:42px;border-radius:50%;
+    border:1px solid var(--brass);background:rgba(237,232,224,.85);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
+    display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--walnut);padding:0
+  }
+  .music svg{width:20px;height:20px}
+  .music.playing svg{animation:spin 6s linear infinite}
+  .music .slash{display:block}
+  .music.playing .slash{display:none}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @media (min-width:600px){.music{right:calc(50% - 240px + 14px)}}
+
+  /* ---------- 進場動畫 ---------- */
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .9s ease,transform .9s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.music.playing svg,.scroll-hint span{animation:none}}
+</style>
+</head>
+<body>
+
+<button class="music" id="musicBtn" type="button" aria-label="播放／暫停背景音樂">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>
+    <line class="slash" x1="3" y1="3" x2="21" y2="21"/>
+  </svg>
+</button>
+<audio id="bgm" src="assets/bgm.mp3" loop preload="none"></audio>
+
+<main>
+
+  <!-- 封面 -->
+  <section class="cover">
+    <div class="script reveal">Save the Date</div>
+    <h1 class="reveal">婚禮出席意願調查</h1>
+    <div class="arch reveal"><img src="assets/cover.jpg" alt="復古洋房室內，木質護牆板與黃銅吊燈"></div>
+    <div class="names reveal">嘉容<span class="amp">&amp;</span>穎昀</div>
+    <div class="date-big reveal">2027.06.06<small>星期日</small></div>
+    <div class="scroll-hint">往下滑<span></span></div>
+  </section>
+
+  <!-- 邀請文字 -->
+  <section class="letter">
+    <p class="to reveal">親愛的親朋好友們：</p>
+    <p class="reveal">距離婚禮日子已越來越近囉～<br>誠摯邀請您參與我們的婚禮<br>一同來分享我們的喜悅 : )</p>
+    <div class="notice reveal">
+      這是一份<b>事前調查</b>，想先了解您的出席意願與喜帖寄送方式。<br>
+      正式的電子／紙本喜帖，會在之後另外寄給您 ❤️
+    </div>
+  </section>
+
+  <!-- 資訊 -->
+  <section>
+    <div class="divider reveal"><i></i></div>
+    <div class="info-row reveal">
+      <div class="label">Date</div>
+      <div class="value">2027年6月6日 星期日<br><span class="sub">農曆五月初二</span></div>
+    </div>
+    <div class="info-row reveal">
+      <div class="label">Process</div>
+      <div class="value process"><span>12:00 入場</span><span class="dots">・・・</span><span>12:30 開席</span></div>
+    </div>
+    <div class="info-row reveal">
+      <div class="label">Location</div>
+      <div class="value">金色三麥 美麗華旗艦店・歌劇院<br><span class="sub">臺北市中山區敬業三路20號5F</span></div>
+    </div>
+    <div class="btns reveal">
+      <a class="btn-line" id="mapBtn" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        開啟地圖
+      </a>
+      <a class="btn-line" id="calBtn" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="16" rx="1"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+        加入行事曆
+      </a>
+    </div>
+  </section>
+
+  <!-- 問卷 -->
+  <section id="rsvp">
+    <div class="rsvp-head reveal">
+      <div class="script">R.S.V.P.</div>
+      <h2>出席意願回覆</h2>
+      <p class="deadline">請於 <b>2027 年 3 月 28 日（日）</b>前填寫</p>
+    </div>
+
+    <div id="rsvpBody">
+      <div class="banner" id="editBanner" hidden></div>
+
+      <form id="rsvpForm" novalidate>
+        <div class="hp" aria-hidden="true"><label>請勿填寫<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+
+        <div class="group-title">基本資料</div>
+
+        <div class="field" data-field="name">
+          <label for="f-name">您的大名<span class="req">*</span></label>
+          <input type="text" id="f-name" name="name" autocomplete="name" maxlength="40">
+          <div class="err">請填寫您的大名</div>
+        </div>
+
+        <div class="field" data-field="phone">
+          <label for="f-phone">您的聯絡電話<span class="req">*</span></label>
+          <p class="hint">之後若要修改回覆，用同一支電話再填一次即可</p>
+          <input type="tel" id="f-phone" name="phone" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="0912-345-678">
+          <div class="err">請填寫正確的電話號碼</div>
+        </div>
+
+        <div class="field" data-field="line">
+          <label for="f-line">您的 LINE ID</label>
+          <input type="text" id="f-line" name="line" maxlength="60" autocapitalize="off">
+        </div>
+
+        <div class="field" data-field="side">
+          <div class="legend">歸屬方<span class="req">*</span></div>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="side" value="新娘"><span>新娘</span></label>
+            <label class="choice"><input type="radio" name="side" value="新郎"><span>新郎</span></label>
+            <label class="choice"><input type="radio" name="side" value="雙方共同"><span>雙方共同</span></label>
+          </div>
+          <div class="err">請選擇歸屬方</div>
+        </div>
+
+        <div class="field" data-field="relation">
+          <div class="legend">您和新人的關係是？<span class="req">*</span></div>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="relation" value="親友"><span>親友</span></label>
+            <label class="choice"><input type="radio" name="relation" value="高中同學"><span>高中同學</span></label>
+            <label class="choice"><input type="radio" name="relation" value="大學同學"><span>大學同學</span></label>
+            <label class="choice"><input type="radio" name="relation" value="冒險夥伴"><span>冒險夥伴</span></label>
+            <label class="choice"><input type="radio" name="relation" value="同事"><span>同事</span></label>
+          </div>
+          <div class="err">請選擇您和新人的關係</div>
+        </div>
+
+        <div class="field" data-field="attend">
+          <div class="legend">是否可以參加婚禮呢？<span class="req">*</span></div>
+          <div class="choices stack">
+            <label class="choice"><input type="radio" name="attend" value="我要參加！"><span>我要參加！</span></label>
+            <label class="choice"><input type="radio" name="attend" value="無法出席"><span>好傷心我無法出席，獻上真誠的祝福！</span></label>
+          </div>
+          <div class="err">請選擇是否出席</div>
+        </div>
+
+        <!-- 出席才顯示 -->
+        <div class="collapsible hide" id="attendBlock">
+          <div class="group-title">出席資訊</div>
+
+          <div class="field" data-field="guests">
+            <label for="f-guests">總出席人數（含本人）<span class="req">*</span></label>
+            <select id="f-guests" name="guests">
+              <option value="">請選擇</option>
+            </select>
+            <div class="err">請選擇出席人數</div>
+          </div>
+
+          <div class="field" data-field="companions">
+            <label for="f-companions">同行者名字與關係</label>
+            <p class="hint">若有同行者，幫我們排好座位～例：王小美（太太）、王小寶（兒子）</p>
+            <input type="text" id="f-companions" name="companions" maxlength="200">
+          </div>
+
+          <div class="row2">
+            <div class="field" data-field="childSeats">
+              <label for="f-child">兒童座椅（張）</label>
+              <select id="f-child" name="childSeats"></select>
+            </div>
+            <div class="field" data-field="vegetarian">
+              <label for="f-veg">素食（份）</label>
+              <select id="f-veg" name="vegetarian"></select>
+              <div class="err">不能超過出席人數</div>
+            </div>
+          </div>
+
+          <div class="group-title">正式喜帖寄送</div>
+          <p class="group-note">婚紗照完成後會寄出正式喜帖，兩種都想收也可以都勾喔！</p>
+
+          <div class="field" data-field="inviteType">
+            <div class="legend">喜帖類型<span class="req">*</span></div>
+            <div class="choices">
+              <label class="choice"><input type="checkbox" name="inviteType" value="紙本喜帖"><span>紙本喜帖</span></label>
+              <label class="choice"><input type="checkbox" name="inviteType" value="電子喜帖"><span>電子喜帖</span></label>
+            </div>
+            <div class="err">請至少選擇一種</div>
+          </div>
+
+          <div class="collapsible hide" id="paperBlock">
+            <div class="field" data-field="address">
+              <label for="f-address">紙本喜帖收件資訊<span class="req">*</span></label>
+              <p class="hint">請填寫「郵遞區號＋完整地址＋收件人姓名」；同住家庭或伴侶僅需一人代表填寫</p>
+              <textarea id="f-address" name="address" maxlength="300" autocomplete="street-address"></textarea>
+              <div class="err">請填寫紙本喜帖收件資訊</div>
+            </div>
+          </div>
+
+          <div class="collapsible hide" id="emailBlock">
+            <div class="field" data-field="email">
+              <label for="f-email">電子喜帖收件 Email<span class="req">*</span></label>
+              <input type="email" id="f-email" name="email" autocomplete="email" maxlength="120" autocapitalize="off">
+              <div class="err">請填寫正確的 Email</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="group-title">給新人的祝福</div>
+        <div class="field" data-field="message">
+          <textarea id="f-message" name="message" maxlength="1000" placeholder="想對我們說的話 ❤️"></textarea>
+        </div>
+
+        <button class="submit" type="submit" id="submitBtn">送出回覆</button>
+        <p class="form-msg" id="formMsg" role="alert"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- 結尾 -->
+  <section class="ending">
+    <div class="script reveal">Thank You</div>
+    <p class="reveal">謝謝大家的填寫和祝福 ❤️</p>
+    <p class="sign reveal">新郎 鐘穎昀 ＆ 新娘 楊嘉容</p>
+  </section>
+
+</main>
+
+<script>
+/* ================= 設定 ================= */
+const CONFIG = {
+  // 部署 Apps Script 後，把「網頁應用程式網址」貼在這裡
+  ENDPOINT: "https://script.googleusercontent.com/macros/echo?user_content_key=AUkAhnRIU58S7VGvIML7MZGC40Sdrw2zO7Aabb83tH-gNn6zRsp2DcMhYhzChxQRVcOyxkOVGjRjhNtLZ-y3qjU7sqVwMgUq8gWfb2diAEnBwFGtWbfznGk8CUmpvV-UM1DJvAupZxjUDuatpqtKIpcEe6Xv0RWGxQCFv8VAYMl8tDE7OW6DnWOxY0Q1HxX_DWLYxbokXb1dj6Y_wecT4GRiak8VkMmi30ktvC8pMxsRTiGrqDwuC-rOdZck80KjGDFsfsgxjMTK_kpo37S-A240_mSJhyKWiA&lib=MwOXwB7YqazWDYm2DyheecKVSd3nJ9AgM",
+  // 截止時間（台灣時間 2027/3/28 23:59:59）
+  DEADLINE: new Date("2027-03-28T23:59:59+08:00"),
+  MAX_GUESTS: 10,
+  MAX_CHILD_SEATS: 5,
+  VENUE_QUERY: "金色三麥 美麗華旗艦店 臺北市中山區敬業三路20號5F",
+  STORAGE_KEY: "rsvp_jiarong_yingyun_2027"
+};
+
+/* ================= 地圖／行事曆 ================= */
+document.getElementById("mapBtn").href =
+  "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(CONFIG.VENUE_QUERY);
+document.getElementById("calBtn").href =
+  "https://calendar.google.com/calendar/render?action=TEMPLATE" +
+  "&text=" + encodeURIComponent("嘉容＆穎昀 婚禮午宴") +
+  "&dates=20270606T040000Z/20270606T070000Z" +
+  "&details=" + encodeURIComponent("12:00 入場、12:30 開席\n正式喜帖將另行寄出") +
+  "&location=" + encodeURIComponent(CONFIG.VENUE_QUERY);
+
+/* ================= 背景音樂 ================= */
+(() => {
+  const audio = document.getElementById("bgm");
+  const btn = document.getElementById("musicBtn");
+  let userPaused = false, started = false;
+  audio.volume = 0.6;
+  const sync = () => btn.classList.toggle("playing", !audio.paused);
+  audio.addEventListener("play", sync);
+  audio.addEventListener("pause", sync);
+  const tryPlay = () => audio.play().catch(() => {});
+  btn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    started = true;
+    if (audio.paused) { userPaused = false; tryPlay(); }
+    else { userPaused = true; audio.pause(); }
+  });
+  // 手機瀏覽器不允許自動播放：第一次點擊畫面時才開始
+  const firstTouch = (e) => {
+    if (started || userPaused) return;
+    if (e.target.closest("input,select,textarea,label,a")) return;
+    started = true;
+    tryPlay();
+    document.removeEventListener("click", firstTouch);
+  };
+  document.addEventListener("click", firstTouch);
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) audio.pause();
+    else if (started && !userPaused) tryPlay();
+  });
+})();
+
+/* ================= 進場動畫 ================= */
+(() => {
+  const els = document.querySelectorAll(".reveal");
+  if (!("IntersectionObserver" in window)) { els.forEach(el => el.classList.add("in")); return; }
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
+  }, { threshold: 0.15, rootMargin: "0px 0px -30px 0px" });
+  els.forEach(el => io.observe(el));
+})();
+
+/* ================= 問卷 ================= */
+(() => {
+  const form = document.getElementById("rsvpForm");
+  const body = document.getElementById("rsvpBody");
+  const $ = (s) => form.querySelector(s);
+  const fieldEl = (name) => form.querySelector(`[data-field="${name}"]`);
+
+  // 截止
+  if (Date.now() > CONFIG.DEADLINE.getTime()) {
+    body.innerHTML = `<div class="closed"><div class="script">Closed</div>
+      <p>出席意願調查已於 2027/3/28 截止囉<br>謝謝大家的關心與祝福 ❤️<br>如需更改，請直接聯繫新人</p></div>`;
+    return;
+  }
+
+  // 下拉選單
+  const fill = (sel, from, to) => { for (let i = from; i <= to; i++) sel.add(new Option(i, i)); };
+  fill($("#f-guests"), 1, CONFIG.MAX_GUESTS);
+  fill($("#f-child"), 0, CONFIG.MAX_CHILD_SEATS);
+  fill($("#f-veg"), 0, CONFIG.MAX_GUESTS);
+
+  // 顯示／隱藏
+  const attendBlock = document.getElementById("attendBlock");
+  const paperBlock = document.getElementById("paperBlock");
+  const emailBlock = document.getElementById("emailBlock");
+  const isAttending = () => $('input[name="attend"]:checked')?.value === "我要參加！";
+  const inviteTypes = () => [...form.querySelectorAll('input[name="inviteType"]:checked')].map(i => i.value);
+  const refresh = () => {
+    attendBlock.classList.toggle("hide", !isAttending());
+    paperBlock.classList.toggle("hide", !inviteTypes().includes("紙本喜帖"));
+    emailBlock.classList.toggle("hide", !inviteTypes().includes("電子喜帖"));
+  };
+  form.addEventListener("change", (e) => {
+    refresh();
+    const f = e.target.closest(".field");
+    if (f) f.classList.remove("invalid");
+  });
+  form.addEventListener("input", (e) => {
+    const f = e.target.closest(".field");
+    if (f) f.classList.remove("invalid");
+  });
+
+  // 收集資料
+  const collect = () => {
+    const v = (n) => (form.elements[n]?.value || "").trim();
+    const radio = (n) => form.querySelector(`input[name="${n}"]:checked`)?.value || "";
+    const attending = isAttending();
+    const types = attending ? inviteTypes() : [];
+    return {
+      name: v("name"),
+      phone: v("phone"),
+      line: v("line"),
+      side: radio("side"),
+      relation: radio("relation"),
+      attend: radio("attend"),
+      guests: attending ? Number(v("guests") || 0) : 0,
+      companions: attending ? v("companions") : "",
+      childSeats: attending ? Number(v("childSeats") || 0) : 0,
+      vegetarian: attending ? Number(v("vegetarian") || 0) : 0,
+      paperInvite: types.includes("紙本喜帖"),
+      eInvite: types.includes("電子喜帖"),
+      address: types.includes("紙本喜帖") ? v("address") : "",
+      email: types.includes("電子喜帖") ? v("email") : "",
+      message: v("message"),
+      website: v("website")
+    };
+  };
+
+  // 驗證
+  const validate = (d) => {
+    const bad = [];
+    if (!d.name) bad.push("name");
+    if (d.phone.replace(/\D/g, "").length < 8) bad.push("phone");
+    if (!d.side) bad.push("side");
+    if (!d.relation) bad.push("relation");
+    if (!d.attend) bad.push("attend");
+    if (isAttending()) {
+      if (!d.guests) bad.push("guests");
+      if (d.vegetarian > d.guests) bad.push("vegetarian");
+      if (!d.paperInvite && !d.eInvite) bad.push("inviteType");
+      if (d.paperInvite && d.address.length < 8) bad.push("address");
+      if (d.eInvite && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) bad.push("email");
+    }
+    form.querySelectorAll(".field.invalid").forEach(f => f.classList.remove("invalid"));
+    bad.forEach(n => fieldEl(n)?.classList.add("invalid"));
+    if (bad.length) fieldEl(bad[0]).scrollIntoView({ behavior: "smooth", block: "center" });
+    return bad.length === 0;
+  };
+
+  // 之前填過 → 帶入資料
+  const restore = (d) => {
+    const set = (n, val) => { if (form.elements[n] && val !== undefined && val !== null) form.elements[n].value = val; };
+    ["name", "phone", "line", "companions", "address", "email", "message"].forEach(n => set(n, d[n]));
+    ["side", "relation", "attend"].forEach(n => {
+      const el = form.querySelector(`input[name="${n}"][value="${d[n]}"]`);
+      if (el) el.checked = true;
+    });
+    if (d.guests) set("guests", d.guests);
+    set("childSeats", d.childSeats || 0);
+    set("vegetarian", d.vegetarian || 0);
+    form.querySelector('input[value="紙本喜帖"]').checked = !!d.paperInvite;
+    form.querySelector('input[value="電子喜帖"]').checked = !!d.eInvite;
+    refresh();
+  };
+  let saved = null;
+  try { saved = JSON.parse(localStorage.getItem(CONFIG.STORAGE_KEY) || "null"); } catch (e) {}
+  if (saved && saved.data) {
+    restore(saved.data);
+    const banner = document.getElementById("editBanner");
+    banner.hidden = false;
+    banner.innerHTML = `您已在 ${saved.at} 回覆過囉！下方是您上次填寫的內容，修改後再送出就會更新。`;
+    document.getElementById("submitBtn").textContent = "更新回覆";
+  }
+
+  // 送出
+  const btn = document.getElementById("submitBtn");
+  const msg = document.getElementById("formMsg");
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    msg.textContent = "";
+    const data = collect();
+    if (!validate(data)) return;
+    if (CONFIG.ENDPOINT.startsWith("PASTE_")) {
+      msg.textContent = "（尚未設定 Apps Script 網址）";
+      return;
+    }
+    btn.disabled = true;
+    const label = btn.textContent;
+    btn.textContent = "送出中…";
+    try {
+      const res = await fetch(CONFIG.ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" }, // 避免 CORS 預檢
+        body: JSON.stringify(data)
+      });
+      const out = await res.json();
+      if (!out.ok) throw new Error(out.error || "送出失敗");
+      const at = new Date().toLocaleString("zh-TW", { timeZone: "Asia/Taipei", hour12: false });
+      const keep = { ...data }; delete keep.website;
+      try { localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify({ at, data: keep })); } catch (e) {}
+      const attending = data.attend === "我要參加！";
+      body.innerHTML = `<div class="done"><div class="script">Thank You</div>
+        <p>${out.updated ? "已更新您的回覆！" : "已收到您的回覆！"}<br>
+        ${attending ? `我們已記下 ${data.guests} 位出席<br>正式喜帖之後會再寄給您 ❤️` : "謝謝您的祝福，我們收到了 ❤️"}</p>
+        <button class="again" type="button" onclick="location.reload()">需要修改？點這裡重新填寫</button></div>`;
+      body.scrollIntoView({ behavior: "smooth", block: "start" });
+    } catch (err) {
+      msg.textContent = err.message === "closed"
+        ? "出席意願調查已截止，謝謝您！"
+        : "送出時發生問題，請稍後再試一次，或直接聯繫新人 🙏";
+      btn.disabled = false;
+      btn.textContent = label;
+    }
+  });
+})();
+</script>
+</body>
+</html>
