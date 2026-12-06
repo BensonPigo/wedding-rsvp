@@ -50,6 +50,9 @@
     box-shadow:0 0 0 6px var(--paper),0 0 0 7px var(--brass);
   }
   .arch img{width:100%;height:auto;display:block;filter:saturate(.9)}
+  @media (min-width:600px){
+    .arch{width:min(1024px, calc(100vw - 64px));margin-left:calc(50% - min(512px, 50vw - 32px))}
+  }  
   .names{font-family:var(--serif);font-size:24px;letter-spacing:.18em;margin-top:40px}
   .names .amp{font-family:var(--latin);font-style:italic;color:var(--brass);font-size:30px;margin:0 .35em;letter-spacing:0}
   .date-big{font-family:var(--latin);font-size:24px;letter-spacing:.2em;color:var(--walnut);margin-top:8px}
