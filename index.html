@@ -251,7 +251,7 @@
 
         <div class="field" data-field="phone">
           <label for="f-phone">您的聯絡電話<span class="req">*</span></label>
-          <p class="hint">之後若要修改回覆，用同一支電話再填一次即可</p>
+          <p class="hint">同住家人請一人代表填寫，並在「同行者」寫上所有人的名字；之後若要修改回覆，用同一支電話再填一次即可</p>
           <input type="tel" id="f-phone" name="phone" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="0912-345-678">
           <div class="err">請填寫正確的電話號碼</div>
         </div>
@@ -563,7 +563,7 @@ document.getElementById("calBtn").href =
     }
     btn.disabled = true;
     const label = btn.textContent;
-    btn.textContent = "送出中…";
+    btn.textContent = "送出中，約需幾秒鐘…";
     try {
       const res = await fetch(CONFIG.ENDPOINT, {
         method: "POST",
