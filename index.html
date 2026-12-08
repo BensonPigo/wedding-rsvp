@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>嘉容＆穎昀 婚禮出席意願調查</title>
-<meta name="description" content="2027.06.06（日）嘉容＆穎昀 婚禮・事前出席意願調查">
-<meta property="og:title" content="嘉容＆穎昀 Save the Date">
+<title>穎昀＆嘉容 婚禮出席意願調查</title>
+<meta name="description" content="2027.06.06（日）穎昀＆嘉容 婚禮・事前出席意願調查">
+<meta property="og:title" content="穎昀＆嘉容 Save the Date">
 <meta property="og:description" content="2027.06.06（日）午宴｜請於 2027/3/28 前填寫出席意願">
 <meta property="og:image" content="assets/cover.jpg">
 <meta name="theme-color" content="#EDE8E0">
@@ -85,6 +85,9 @@
   .process{display:flex;gap:6px;align-items:center;justify-content:flex-end;flex-wrap:wrap}
   .process .dots{color:var(--brass);letter-spacing:.1em}
   .btns{display:flex;gap:10px;margin-top:24px}
+  .cal-menu{display:flex;gap:10px;margin-top:10px}
+  .cal-menu[hidden]{display:none}
+  .cal-menu .btn-line{font-size:13px;padding:9px 8px}
   .btn-line{
     flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;
     padding:11px 10px;border:1px solid var(--walnut);color:var(--walnut);text-decoration:none;
@@ -107,6 +110,9 @@
   .field > label,.field > .legend{display:block;font-size:14px;margin-bottom:6px;color:var(--ink)}
   .req{color:var(--brass);margin-left:2px}
   .hint{font-size:12px;color:var(--ink-soft);margin:-2px 0 6px;line-height:1.6}
+  .form-intro{margin-top:22px;padding:12px 14px;border-left:3px solid var(--brass);background:rgba(166,131,63,.08);font-size:13px;line-height:1.8}
+  .form-intro b{color:var(--walnut);font-weight:500}
+  .form-intro .privacy{margin-top:6px;color:var(--ink-soft);font-size:12px}
   input[type=text],input[type=tel],input[type=email],select,textarea{
     width:100%;font:inherit;font-size:16px;color:var(--ink);background:rgba(255,255,255,.55);
     border:1px solid var(--line);border-radius:2px;padding:10px 12px;outline:none;transition:border-color .2s,background .2s;
@@ -127,6 +133,7 @@
   .choice input:checked + span{border-color:var(--walnut);background:var(--walnut);color:#F6F1EA}
   .choice input:focus-visible + span{outline:2px solid var(--brass);outline-offset:2px}
   .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .sub-label{display:block;font-size:13px;color:var(--ink-soft);margin-bottom:4px}
   .err{display:none;color:var(--error);font-size:12.5px;margin-top:4px}
   .field.invalid .err{display:block}
   .field.invalid input,.field.invalid select,.field.invalid textarea,.field.invalid .choice span{border-color:var(--error)}
@@ -187,7 +194,7 @@
     <div class="script reveal">Save the Date</div>
     <h1 class="reveal">婚禮出席意願調查</h1>
     <div class="arch reveal"><img src="assets/cover.jpg" alt="復古洋房室內，木質護牆板與黃銅吊燈"></div>
-    <div class="names reveal">嘉容<span class="amp">&amp;</span>穎昀</div>
+    <div class="names reveal">穎昀<span class="amp">&amp;</span>嘉容</div>
     <div class="date-big reveal">2027.06.06<small>星期日</small></div>
     <div class="scroll-hint">往下滑<span></span></div>
   </section>
@@ -212,7 +219,7 @@
       <div class="value">2027年6月6日 星期日<br><span class="sub">農曆五月初二</span></div>
     </div>
     <div class="info-row reveal">
-      <div class="label">Process</div>
+      <div class="label">Schedule</div>
       <div class="value process"><span>12:00 入場</span><span class="dots">・・・</span><span>12:30 開席</span></div>
     </div>
     <div class="info-row reveal">
@@ -224,10 +231,14 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
         開啟地圖
       </a>
-      <a class="btn-line" id="calBtn" target="_blank" rel="noopener">
+      <button class="btn-line" id="calToggle" type="button" aria-expanded="false" aria-controls="calMenu">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="16" rx="1"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
         加入行事曆
-      </a>
+      </button>
+    </div>
+    <div class="cal-menu" id="calMenu" hidden>
+      <a class="btn-line" id="calGoogle" target="_blank" rel="noopener">Google 日曆</a>
+      <a class="btn-line" id="calIcs" href="assets/wedding.ics" download="穎昀嘉容婚禮.ics">iPhone／Outlook 日曆</a>
     </div>
   </section>
 
@@ -236,11 +247,17 @@
     <div class="rsvp-head reveal">
       <div class="script">R.S.V.P.</div>
       <h2>出席意願回覆</h2>
-      <p class="deadline">請於 <b>2027 年 3 月 28 日（日）</b>前填寫</p>
+      <p class="deadline">請於 <b>2027 年 3 月 28 日（日）晚上 12 點</b>前填寫</p>
     </div>
 
     <div id="rsvpBody">
       <div class="banner" id="editBanner" hidden></div>
+
+      <div class="form-intro">
+        <p><b>同住的家人或伴侶，請一人代表填寫</b>。選擇出席後，下方會出現「同行者」欄位，請寫上同行所有人的名字。</p>
+        <p>之後想修改回覆，用同一支電話再填一次即可。</p>
+        <p class="privacy">您填寫的資料僅用於婚禮聯繫、排座位與寄送喜帖，婚禮結束後即刪除。</p>
+      </div>
 
       <form id="rsvpForm" novalidate>
         <div class="hp" aria-hidden="true"><label>請勿填寫<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
@@ -255,7 +272,7 @@
 
         <div class="field" data-field="phone">
           <label for="f-phone">您的聯絡電話<span class="req">*</span></label>
-          <p class="hint">同住家人請一人代表填寫，並在「同行者」寫上所有人的名字；之後若要修改回覆，用同一支電話再填一次即可</p>
+          <p class="hint">之後修改回覆時，請用同一支電話</p>
           <input type="tel" id="f-phone" name="phone" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="0912-345-678">
           <div class="err">請填寫正確的電話號碼</div>
         </div>
@@ -266,23 +283,25 @@
         </div>
 
         <div class="field" data-field="side">
-          <div class="legend">歸屬方<span class="req">*</span></div>
+          <div class="legend">您是哪一方的親友？<span class="req">*</span></div>
           <div class="choices">
-            <label class="choice"><input type="radio" name="side" value="新娘"><span>新娘</span></label>
-            <label class="choice"><input type="radio" name="side" value="新郎"><span>新郎</span></label>
-            <label class="choice"><input type="radio" name="side" value="雙方共同"><span>雙方共同</span></label>
+            <label class="choice"><input type="radio" name="side" value="新郎"><span>新郎這邊</span></label>
+            <label class="choice"><input type="radio" name="side" value="新娘"><span>新娘這邊</span></label>
+            <label class="choice"><input type="radio" name="side" value="雙方共同"><span>兩邊都認識</span></label>
           </div>
-          <div class="err">請選擇歸屬方</div>
+          <div class="err">請選擇您是哪一方的親友</div>
         </div>
 
         <div class="field" data-field="relation">
           <div class="legend">您和新人的關係是？<span class="req">*</span></div>
+          <p class="hint">符合多個時，選最主要的一個就好</p>
           <div class="choices">
-            <label class="choice"><input type="radio" name="relation" value="親友"><span>親友</span></label>
+            <label class="choice"><input type="radio" name="relation" value="家人親戚"><span>家人親戚</span></label>
+            <label class="choice"><input type="radio" name="relation" value="朋友"><span>朋友</span></label>
             <label class="choice"><input type="radio" name="relation" value="高中同學"><span>高中同學</span></label>
             <label class="choice"><input type="radio" name="relation" value="大學同學"><span>大學同學</span></label>
-            <label class="choice"><input type="radio" name="relation" value="冒險夥伴"><span>冒險夥伴</span></label>
             <label class="choice"><input type="radio" name="relation" value="同事"><span>同事</span></label>
+            <label class="choice"><input type="radio" name="relation" value="冒險夥伴"><span>冒險夥伴</span></label>
           </div>
           <div class="err">請選擇您和新人的關係</div>
         </div>
@@ -302,6 +321,7 @@
 
           <div class="field" data-field="guests">
             <label for="f-guests">總出席人數（含本人）<span class="req">*</span></label>
+            <p class="hint">請包含大人與小孩，嬰兒也算一位</p>
             <select id="f-guests" name="guests">
               <option value="">請選擇</option>
             </select>
@@ -314,46 +334,62 @@
             <input type="text" id="f-companions" name="companions" maxlength="200">
           </div>
 
-          <div class="row2">
-            <div class="field" data-field="childSeats">
-              <label for="f-child">兒童座椅（張）</label>
-              <select id="f-child" name="childSeats"></select>
-            </div>
-            <div class="field" data-field="vegetarian">
-              <label for="f-veg">素食（份）</label>
-              <select id="f-veg" name="vegetarian"></select>
-              <div class="err">不能超過出席人數</div>
-            </div>
+          <div class="field" data-field="childSeats">
+            <label for="f-child">需要兒童座椅（張）</label>
+            <p class="hint">給需要坐高腳椅的幼兒，不需要就選 0</p>
+            <select id="f-child" name="childSeats"></select>
+            <div class="err">不能超過出席人數</div>
           </div>
 
-          <div class="group-title">正式喜帖寄送</div>
-          <p class="group-note">婚紗照完成後會寄出正式喜帖，兩種都想收也可以都勾喔！</p>
-
-          <div class="field" data-field="inviteType">
-            <div class="legend">喜帖類型<span class="req">*</span></div>
-            <div class="choices">
-              <label class="choice"><input type="checkbox" name="inviteType" value="紙本喜帖"><span>紙本喜帖</span></label>
-              <label class="choice"><input type="checkbox" name="inviteType" value="電子喜帖"><span>電子喜帖</span></label>
+          <div class="field" data-field="vegetarian">
+            <div class="legend">需要素食嗎？</div>
+            <p class="hint">不需要就都選 0；素食份數合計不能超過出席人數</p>
+            <div class="row2">
+              <div>
+                <label for="f-veg" class="sub-label">蛋奶素（份）</label>
+                <select id="f-veg" name="vegetarian"></select>
+              </div>
+              <div>
+                <label for="f-vegan" class="sub-label">全素（份）</label>
+                <select id="f-vegan" name="vegan"></select>
+              </div>
             </div>
-            <div class="err">請至少選擇一種</div>
+            <div class="err">素食份數合計不能超過出席人數</div>
           </div>
 
-          <div class="collapsible hide" id="paperBlock">
-            <div class="field" data-field="address">
-              <label for="f-address">紙本喜帖收件資訊<span class="req">*</span></label>
-              <p class="hint">請填寫「郵遞區號＋完整地址＋收件人姓名」；同住家庭或伴侶僅需一人代表填寫</p>
-              <textarea id="f-address" name="address" maxlength="300" autocomplete="street-address"></textarea>
-              <div class="err">請填寫紙本喜帖收件資訊</div>
-            </div>
-          </div>
+        </div>
 
-          <div class="collapsible hide" id="emailBlock">
-            <div class="field" data-field="email">
-              <label for="f-email">電子喜帖收件 Email<span class="req">*</span></label>
-              <input type="email" id="f-email" name="email" autocomplete="email" maxlength="120" autocapitalize="off">
-              <div class="err">請填寫正確的 Email</div>
-            </div>
+        <!-- 喜帖：出席者必填，不出席者可選填 -->
+        <div class="collapsible hide" id="inviteBlock">
+        <div class="group-title">正式喜帖寄送</div>
+        <p class="group-note">婚紗照完成後會寄出正式喜帖，兩種都想收也可以都勾喔！</p>
+        <p class="group-note" id="inviteNoteNo" hidden>不克出席也可以收到喜帖留念；不需要的話可以略過這題。</p>
+
+        <div class="field" data-field="inviteType">
+          <div class="legend">喜帖類型<span class="req" id="inviteReq">*</span></div>
+          <div class="choices">
+            <label class="choice"><input type="checkbox" name="inviteType" value="紙本喜帖"><span>紙本喜帖</span></label>
+            <label class="choice"><input type="checkbox" name="inviteType" value="電子喜帖"><span>電子喜帖</span></label>
           </div>
+          <div class="err">請至少選擇一種</div>
+        </div>
+
+        <div class="collapsible hide" id="paperBlock">
+          <div class="field" data-field="address">
+            <label for="f-address">紙本喜帖收件資訊<span class="req">*</span></label>
+            <p class="hint">請填寫「郵遞區號＋完整地址＋收件人姓名」</p>
+            <textarea id="f-address" name="address" maxlength="300" autocomplete="street-address"></textarea>
+            <div class="err">請填寫紙本喜帖收件資訊</div>
+          </div>
+        </div>
+
+        <div class="collapsible hide" id="emailBlock">
+          <div class="field" data-field="email">
+            <label for="f-email">電子喜帖收件 Email<span class="req">*</span></label>
+            <input type="email" id="f-email" name="email" autocomplete="email" maxlength="120" autocapitalize="off">
+            <div class="err">請填寫正確的 Email</div>
+          </div>
+        </div>
         </div>
 
         <div class="group-title">給新人的祝福</div>
@@ -392,12 +428,17 @@ const CONFIG = {
 /* ================= 地圖／行事曆 ================= */
 document.getElementById("mapBtn").href =
   "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(CONFIG.VENUE_QUERY);
-document.getElementById("calBtn").href =
+document.getElementById("calGoogle").href =
   "https://calendar.google.com/calendar/render?action=TEMPLATE" +
-  "&text=" + encodeURIComponent("嘉容＆穎昀 婚禮午宴") +
+  "&text=" + encodeURIComponent("穎昀＆嘉容 婚禮午宴") +
   "&dates=20270606T040000Z/20270606T070000Z" +
   "&details=" + encodeURIComponent("12:00 入場、12:30 開席\n正式喜帖將另行寄出") +
   "&location=" + encodeURIComponent(CONFIG.VENUE_QUERY);
+
+(() => {
+  const t = document.getElementById("calToggle"), m = document.getElementById("calMenu");
+  t.addEventListener("click", (e) => { e.stopPropagation(); m.hidden = !m.hidden; t.setAttribute("aria-expanded", String(!m.hidden)); });
+})();
 
 /* ================= 背景音樂 ================= */
 (() => {
@@ -459,15 +500,21 @@ document.getElementById("calBtn").href =
   fill($("#f-guests"), 1, CONFIG.MAX_GUESTS);
   fill($("#f-child"), 0, CONFIG.MAX_CHILD_SEATS);
   fill($("#f-veg"), 0, CONFIG.MAX_GUESTS);
+  fill($("#f-vegan"), 0, CONFIG.MAX_GUESTS);
 
   // 顯示／隱藏
   const attendBlock = document.getElementById("attendBlock");
   const paperBlock = document.getElementById("paperBlock");
   const emailBlock = document.getElementById("emailBlock");
+  const inviteBlock = document.getElementById("inviteBlock");
   const isAttending = () => $('input[name="attend"]:checked')?.value === "我要參加！";
   const inviteTypes = () => [...form.querySelectorAll('input[name="inviteType"]:checked')].map(i => i.value);
   const refresh = () => {
+    const answered = !!$('input[name="attend"]:checked');
     attendBlock.classList.toggle("hide", !isAttending());
+    inviteBlock.classList.toggle("hide", !answered);
+    document.getElementById("inviteNoteNo").hidden = !answered || isAttending();
+    document.getElementById("inviteReq").hidden = !isAttending();
     paperBlock.classList.toggle("hide", !inviteTypes().includes("紙本喜帖"));
     emailBlock.classList.toggle("hide", !inviteTypes().includes("電子喜帖"));
   };
@@ -486,7 +533,7 @@ document.getElementById("calBtn").href =
     const v = (n) => (form.elements[n]?.value || "").trim();
     const radio = (n) => form.querySelector(`input[name="${n}"]:checked`)?.value || "";
     const attending = isAttending();
-    const types = attending ? inviteTypes() : [];
+    const types = inviteTypes();
     return {
       name: v("name"),
       phone: v("phone"),
@@ -498,6 +545,7 @@ document.getElementById("calBtn").href =
       companions: attending ? v("companions") : "",
       childSeats: attending ? Number(v("childSeats") || 0) : 0,
       vegetarian: attending ? Number(v("vegetarian") || 0) : 0,
+      vegan: attending ? Number(v("vegan") || 0) : 0,
       paperInvite: types.includes("紙本喜帖"),
       eInvite: types.includes("電子喜帖"),
       address: types.includes("紙本喜帖") ? v("address") : "",
@@ -517,11 +565,12 @@ document.getElementById("calBtn").href =
     if (!d.attend) bad.push("attend");
     if (isAttending()) {
       if (!d.guests) bad.push("guests");
-      if (d.vegetarian > d.guests) bad.push("vegetarian");
+      if (d.childSeats > d.guests) bad.push("childSeats");
+      if (d.vegetarian + d.vegan > d.guests) bad.push("vegetarian");
       if (!d.paperInvite && !d.eInvite) bad.push("inviteType");
-      if (d.paperInvite && d.address.length < 8) bad.push("address");
-      if (d.eInvite && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) bad.push("email");
     }
+    if (d.paperInvite && d.address.length < 8) bad.push("address");
+    if (d.eInvite && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) bad.push("email");
     form.querySelectorAll(".field.invalid").forEach(f => f.classList.remove("invalid"));
     bad.forEach(n => fieldEl(n)?.classList.add("invalid"));
     if (bad.length) fieldEl(bad[0]).scrollIntoView({ behavior: "smooth", block: "center" });
@@ -539,6 +588,7 @@ document.getElementById("calBtn").href =
     if (d.guests) set("guests", d.guests);
     set("childSeats", d.childSeats || 0);
     set("vegetarian", d.vegetarian || 0);
+    set("vegan", d.vegan || 0);
     form.querySelector('input[value="紙本喜帖"]').checked = !!d.paperInvite;
     form.querySelector('input[value="電子喜帖"]').checked = !!d.eInvite;
     refresh();
@@ -582,7 +632,7 @@ document.getElementById("calBtn").href =
       const attending = data.attend === "我要參加！";
       body.innerHTML = `<div class="done"><div class="script">Thank You</div>
         <p>${out.updated ? "已更新您的回覆！" : "已收到您的回覆！"}<br>
-        ${attending ? `我們已記下 ${data.guests} 位出席<br>正式喜帖之後會再寄給您 ❤️` : "謝謝您的祝福，我們收到了 ❤️"}</p>
+        ${attending ? `我們已記下 ${data.guests} 位出席<br>正式喜帖之後會再寄給您 ❤️` : (data.paperInvite || data.eInvite ? "謝謝您的祝福 ❤️<br>正式喜帖之後也會寄給您留念" : "謝謝您的祝福，我們收到了 ❤️")}</p>
         <button class="again" type="button" onclick="location.reload()">需要修改？點這裡重新填寫</button></div>`;
       body.scrollIntoView({ behavior: "smooth", block: "start" });
     } catch (err) {

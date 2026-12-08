@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//yingyun-jiarong//wedding-rsvp//ZH
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:wedding-20270606-yingyun-jiarong@bensonpigo.github.io
+DTSTAMP:20261208T000000Z
+DTSTART:20270606T040000Z
+DTEND:20270606T070000Z
+SUMMARY:穎昀＆嘉容 婚禮午宴
+LOCATION:金色三麥 美麗華旗艦店・歌劇院\, 臺北市中山區
+ 敬業三路20號5F
+DESCRIPTION:12:00 入場、12:30 開席\n正式喜帖將另行寄出\nhttps
+ ://bensonpigo.github.io/wedding-rsvp/
+URL:https://bensonpigo.github.io/wedding-rsvp/
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:明天是穎昀＆嘉容的婚禮午宴
+END:VALARM
+END:VEVENT
+END:VCALENDAR
